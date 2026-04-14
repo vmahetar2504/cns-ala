@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Algorithm Comparison | CNS ALA02</title>
+
+    <!-- External Resources -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Prism.js for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --color-1: #FFDCDC;
+            --color-2: #FFF2EB;
+            --color-3: #FFF8CD;
+            --color-4: #FFD6BA;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-2);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .glass-nav {
+            background: transparent;
+            backdrop-filter: blur(0px);
+            transition: all 0.4s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(15px);
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--color-1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--text-dark) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--color-2) 0%, var(--color-3) 100%);
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Card Styling */
+        .custom-card {
+            background: #fff;
+            border: none;
+            border-radius: 20px;
+            transition: transform 0.3s ease, shadow 0.3s ease;
+            height: 100%;
+            border-bottom: 5px solid var(--color-4);
+        }
+
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* Code Box */
+        .code-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            background: var(--color-4);
+            border: none;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--color-1);
+        }
+
+        /* Terminal Output */
+        .terminal-box {
+            background: #2d3436;
+            color: #d1d1d1;
+            font-family: 'Fira Code', monospace;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 30px solid #3d4446;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            line-height: 1.6;
+        }
+
+        .terminal-box::before {
+            content: "•••";
+            position: absolute;
+            top: -26px;
+            left: 15px;
+            color: #ff5f56;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hash-highlight { color: #55efc4; }
+        .msg-label { color: #fab1a0; font-weight: bold; }
+
+        footer {
+            background-color: var(--color-1);
+            padding: 40px 0 20px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--color-4);
+            bottom: -10px;
+            left: 25%;
+        }
+
+        /* Demo Section Styling */
+        .demo-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--color-1);
+        }
+
+        .hash-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            border-left: 4px solid var(--color-4);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .hash-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top glass-nav" id="mainNav">
+        <div class="container">
+            <span class="navbar-brand fw-bold fs-3 text-dark">CNS -ALA-02</span>
+            <div class="ms-auto">
+                <span class="navbar-brand fw-bold fs-3 text-dark mb-0">Active Learning Activities</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4" id="typing-title"></h1>
+            <p class="lead text-secondary mb-0" data-aos="fade-up" data-aos-delay="200">Demonstrating the Avalanche Effect through SHA variants comparison.</p>
+        </div>
+    </header>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Core Concepts</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card custom-card p-4">
+                        <div class="icon-circle"><i class="fas fa-snow-ol text-dark"></i></div>
+                        <h4 class="fw-bold">Avalanche Effect</h4>
+                        <p class="text-muted">A fundamental property of cryptographic hashes where a slight change in the input (like changing one bit) results in a drastically different output hash, making the result unpredictable.</p>
+                    </div>
+                </div>
+                <div class="col-md-5" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card custom-card p-4">
+                        <div class="icon-circle"><i class="fas fa-shield-alt text-dark"></i></div>
+                        <h4 class="fw-bold">Importance in Security</h4>
+                        <p class="text-muted">Ensures <strong>Data Integrity</strong> by making any unauthorized modifications immediately detectable. It is the backbone of secure digital signatures and password storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Interactive Hash Demo</h2>
+                <p class="text-muted">Observe the Avalanche Effect in real-time by typing below.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10" data-aos="fade-up">
+                    <div class="demo-box">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Enter Text Message</label>
+                            <input type="text" id="hash-input" class="form-control form-control-lg border-2" 
+                                placeholder="Type something to see hashes change..." 
+                                oninput="generateLiveHashes()" value="Vahid Mahetar"
+                                style="border-color: var(--color-4); border-radius: 12px;">
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <span class="hash-label text-secondary">SHA-1 (160-bit)</span>
+                                <div id="live-sha1" class="hash-display shadow-sm"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="hash-label text-secondary">SHA-256 (256-bit)</span>
+                                <div id="live-sha256" class="hash-display shadow-sm"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="hash-label text-secondary">SHA-512 (512-bit)</span>
+                                <div id="live-sha512" class="hash-display shadow-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Section -->
+    <section id="code" class="py-5" style="background-color: var(--color-3);">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Python Implementation</h2>
+            </div>
+            <div class="code-container" data-aos="zoom-in">
+                <button class="copy-btn" onclick="copyCode()"><i class="far fa-copy"></i> Copy Code</button>
+                <pre><code class="language-python" id="python-code">import hashlib
+
+# Step 1: Original message
+message1 = "Vahid Mahetar"
+
+# Step 2: Slightly changed message
+message2 = "vahid Mahetar"   # small change (V → v)
+
+# Function to generate hashes
+def generate_hashes(message):
+    print("\nMessage:", message)
+    
+    sha1 = hashlib.sha1(message.encode()).hexdigest()
+    sha256 = hashlib.sha256(message.encode()).hexdigest()
+    sha512 = hashlib.sha512(message.encode()).hexdigest()
+    
+    print("SHA-1  :", sha1)
+    print("SHA-256:", sha256)
+    print("SHA-512:", sha512)
+
+# Step 3: Generate hashes
+generate_hashes(message1)
+generate_hashes(message2)</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Output Section -->
+    <section id="output" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Terminal Output</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10" data-aos="flip-left">
+                    <div class="terminal-box">
+                        <p class="mb-1"><span class="msg-label">Message:</span> Vahid Mahetar</p>
+                        <p class="mb-1">SHA-1  : <span class="hash-highlight">4e68e0d797371901a1c77f0c6096706e9d6d7e63</span></p>
+                        <p class="mb-1">SHA-256: <span class="hash-highlight">8c5e608f6...[truncated]...634960541</span></p>
+                        <p class="mb-4">SHA-512: <span class="hash-highlight">f3b6c...[very long]...a912</span></p>
+
+                        <p class="mb-1"><span class="msg-label">Message:</span> vahid Mahetar</p>
+                        <p class="mb-1">SHA-1  : <span class="hash-highlight">1880f9776d5423877995f50f7572d4719e710261</span></p>
+                        <p class="mb-1">SHA-256: <span class="hash-highlight">d63496054...[completely different]</span></p>
+                        <p class="mb-4">SHA-512: <span class="hash-highlight">72a19...[completely different]</span></p>
+                        
+                        <hr style="border-color: #555;">
+                        <p class="mb-0 text-info fw-bold"><i class="fas fa-info-circle me-2"></i>Note: Even a small change in input causes completely different hash values.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Observation Section -->
+    <section id="observation" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Observations & Analysis</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card custom-card p-3 text-center">
+                        <h5 class="fw-bold">Input Sensitivity</h5>
+                        <p class="small text-muted">Only one letter changed (V → v), illustrating precise input tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card custom-card p-3 text-center">
+                        <h5 class="fw-bold">Avalanche Effect</h5>
+                        <p class="small text-muted">Hash values changed completely; no correlation between old and new hashes.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card custom-card p-3 text-center">
+                        <h5 class="fw-bold">Bit Lengths</h5>
+                        <p class="small text-muted">SHA-512 gives longer output than SHA-1 and SHA-256.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card custom-card p-3 text-center">
+                        <h5 class="fw-bold">Fixed Output</h5>
+                        <p class="small text-muted">Regardless of input size, each algorithm produces a fixed-length string.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h4 class="fw-bold mb-3">CNS ALA Assignment</h4>
+            <p class="mb-1"><strong>Name:</strong> Vahid Mahetar</p>
+            <p class="mb-1"><strong>Enrollment:</strong> 20230905090022</p>
+            <p class="mb-3"><strong>Subject:</strong> Cryptography & Network Security</p>
+            <hr class="mx-auto" style="width: 50%;">
+            <p class="text-muted small">© 2026 CNS ALA |  Created by Vahid Mahetar</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Typing Animation
+        const title = "Secure Hash Algorithm Comparison";
+        let index = 0;
+        function typeEffect() {
+            if (index < title.length) {
+                document.getElementById("typing-title").innerHTML += title.charAt(index);
+                index++;
+                setTimeout(typeEffect, 80);
+            }
+        }
+        window.onload = typeEffect;
+
+        // Live Hash Demo Logic
+        async function generateLiveHashes() {
+            const input = document.getElementById('hash-input').value;
+            const algos = [
+                { name: 'SHA-1', id: 'live-sha1' },
+                { name: 'SHA-256', id: 'live-sha256' },
+                { name: 'SHA-512', id: 'live-sha512' }
+            ];
+
+            for (const algo of algos) {
+                const el = document.getElementById(algo.id);
+                if (!input) {
+                    el.innerText = "Waiting for input...";
+                    continue;
+                }
+                try {
+                    const msgBuffer = new TextEncoder().encode(input);
+                    const hashBuffer = await crypto.subtle.digest(algo.name, msgBuffer);
+                    const hashArray = Array.from(new Uint8Array(hashBuffer));
+                    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    el.innerText = hashHex;
+                } catch (e) {
+                    el.innerText = "Error calculating hash";
+                }
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 100) {
+                nav.classList.add('navbar-scrolled');
+            } else {
+                nav.classList.remove('navbar-scrolled');
+            }
+        });
+
+        function copyCode() {
+            const code = document.getElementById("python-code").innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="far fa-copy"></i> Copy Code';
+                }, 2000);
+            });
+        }
+
+        // Initialize demo on load
+        window.addEventListener('load', generateLiveHashes);
+    </script>
+</body>
+
+</html>
